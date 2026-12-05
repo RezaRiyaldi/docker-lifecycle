@@ -108,3 +108,38 @@ services:
       - ":9001"
       - --license
       - /minio.license
+
+  stalwart:
+    image: stalwartlabs/stalwart:v1
+    container_name: docker-stalwart
+    environment:
+      STALWART_PUBLIC_URL: "https://mail.devgenz.my.id"
+    init: true
+    restart: unless-stopped
+    ports:
+      - "25:25"
+      - "465:465"
+      - "587:587"
+      - "993:993"
+    volumes:
+      - ../docker-volumes/stalwart-etc:/etc/stalwart
+      - ../docker-volumes/stalwart-storage:/var/lib/stalwart
+    networks:
+      default:
+        aliases:
+          - mail.devgenz.my.id
+
+  bulwark:
+    image: ghcr.io/bulwarkmail/webmail:latest
+    container_name: docker-bulwark
+    restart: unless-stopped
+    environment:
+      APP_NAME: "Devgenz Webmail"
+      JMAP_SERVER_URL: "https://mail.devgenz.my.id"
+      JMAP_INTERNAL_SERVER_URL: "http://stalwart:8080"
+    volumes:
+      - ../docker-volumes/bulwark-data:/app/data
+    depends_on:
+      - stalwart
+    networks:
+      - default

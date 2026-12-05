@@ -108,3 +108,45 @@ services:
       - /minio.license
       - --console-address
       - ":9001"
+
+  stalwart:
+    image: stalwartlabs/stalwart:v1
+    container_name: docker-stalwart
+    environment:
+      STALWART_HTTPS_PORT: "8465"
+      STALWART_PUBLIC_URL: "https://mail.devgenz.my.id:8465"
+      # STALWART_RECOVERY_MODE: "1"
+      # STALWART_RECOVERY_ADMIN: "admin:ISI_PASSWORD_KUAT"
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:2525:25"
+      - "127.0.0.1:8465:443"
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:2465:465"
+      - "127.0.0.1:2993:993"
+    volumes:
+      - ../docker-volumes/stalwart-etc:/etc/stalwart
+      - ../docker-volumes/stalwart-storage:/var/lib/stalwart
+    networks:
+      default:
+        aliases:
+          - mail.devgenz.my.id
+
+  bulwark:
+    image: ghcr.io/bulwarkmail/webmail:latest
+    container_name: docker-bulwark
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      JMAP_INTERNAL_SERVER_URL: "http://stalwart:8080"
+      APP_NAME: "Devgenz Webmail"
+      NODE_EXTRA_CA_CERTS: "/usr/local/share/ca-certificates/mkcert-rootCA.crt"
+    volumes:
+      - ../docker-volumes/bulwark-data:/app/data
+      - /home/boy/.local/share/mkcert/rootCA.pem:/usr/local/share/ca-certificates/mkcert-rootCA.crt:ro
+    depends_on:
+      - stalwart
+    networks:
+      - default
