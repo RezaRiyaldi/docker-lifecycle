@@ -125,7 +125,7 @@ services:
       - ../docker-volumes/stalwart-etc:/etc/stalwart
       - ../docker-volumes/stalwart-storage:/var/lib/stalwart
     networks:
-      docker-network:
+      default:
         aliases:
           - mail.devgenz.my.id
 
@@ -142,4 +142,4 @@ services:
     depends_on:
       - stalwart
     networks:
-      - docker-network
+      - default
