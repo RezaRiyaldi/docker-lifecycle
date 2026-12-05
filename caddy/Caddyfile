@@ -76,7 +76,7 @@ s3.devgenz.my.id {
 # Stalwart Mail Server - JMAP / Admin
 mail.devgenz.my.id {
     encode gzip zstd
-    reverse_proxy stalwart:8080
+    reverse_proxy stalwart:18080
 }
 
 # Bulwark Webmail
