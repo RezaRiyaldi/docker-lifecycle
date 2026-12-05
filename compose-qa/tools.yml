@@ -121,7 +121,7 @@ services:
       - "465:465"
       - "587:587"
       - "993:993"
-      - "18080:8080"
+      # - "18080:8080"
     volumes:
       - ../docker-volumes/stalwart-etc:/etc/stalwart
       - ../docker-volumes/stalwart-storage:/var/lib/stalwart
