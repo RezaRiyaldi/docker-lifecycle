@@ -72,3 +72,15 @@ s3.devgenz.my.id {
     encode gzip zstd
     reverse_proxy rustfs:9000
 }
+
+# Stalwart Mail Server - JMAP / Admin
+mail.devgenz.my.id {
+    encode gzip zstd
+    reverse_proxy stalwart:8080
+}
+
+# Bulwark Webmail
+webmail.devgenz.my.id {
+    encode gzip zstd
+    reverse_proxy bulwark:3000
+}
