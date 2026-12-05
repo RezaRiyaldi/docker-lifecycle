@@ -138,6 +138,7 @@ services:
       APP_NAME: "Devgenz Webmail"
       JMAP_SERVER_URL: "https://mail.devgenz.my.id"
       JMAP_INTERNAL_SERVER_URL: "http://stalwart:8080"
+      ADMIN_PASSWORD: ${QA_PASSWORD_BULWARK:?QA_PASSWORD_BULWARK belum diatur}
     volumes:
       - ../docker-volumes/bulwark-data:/app/data
     depends_on:
